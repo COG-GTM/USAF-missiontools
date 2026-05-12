@@ -1,9 +1,9 @@
 import React, { Component } from 'react'
 import { Headline } from 'react-native-paper';
 import { StyleSheet, SafeAreaView,} from 'react-native';
-import { withNavigation } from 'react-navigation';
 import { Avatar, Button, Card, Title, Paragraph, TextInput, withTheme } from 'react-native-paper';
 
+const COVER_IMAGE_SOURCE = { uri: 'https://picsum.photos/700' };
 
 
 
@@ -24,6 +24,10 @@ class TripBasics extends Component {
     this.setState({ open: false })
   }
 
+  handleChangeText = (text) => {
+    this.setState({ text });
+  }
+
   render() {
     const { isSignedIn, classes } = this.props
     const { open } = this.state
@@ -42,10 +46,10 @@ class TripBasics extends Component {
         mode="outlined"
        
         style={styles.textinput}
-        onChangeText={text => this.setState({ text })}
+        onChangeText={this.handleChangeText}
       />
     </Card.Content>
-    <Card.Cover source={{ uri: 'https://picsum.photos/700' }} />
+    <Card.Cover source={COVER_IMAGE_SOURCE} />
     <Card.Actions>
       <Button>Cancel</Button>
       <Button>Ok</Button>
@@ -76,6 +80,5 @@ const styles = StyleSheet.create({
 //   }
 
 export default withTheme(TripBasics)
-
 
 

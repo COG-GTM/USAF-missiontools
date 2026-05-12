@@ -5,7 +5,6 @@ export default class Header extends React.Component {
 
     constructor(props) {
         super(props)
-        this.navigation = props.navigation;
       }
   _goBack = () => console.log('Went back');
 
@@ -13,13 +12,17 @@ export default class Header extends React.Component {
 
   _handleMore = () => console.log('Shown more');
 
+  handleOpenDrawer = () => {
+    this.props.navigation.openDrawer();
+  }
+
   render() {
     return (
       <Appbar.Header>
         {/* <Appbar.BackAction
           onPress={this._goBack}
         /> */}
-        <Appbar.Action icon="menu" onPress={() => this.navigation.openDrawer()} />
+        <Appbar.Action icon="menu" onPress={this.handleOpenDrawer} />
         <Appbar.Content
           title="KCHS"
           subtitle="Charleston Air Force Base/Intl"

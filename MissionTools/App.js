@@ -26,7 +26,6 @@ import MTDrawerNavigator from './src/Components/Drawer'
 
 
 
-import { createMaterialBottomTabNavigator } from 'react-navigation-material-bottom-tabs';
 import { createDrawerNavigator } from 'react-navigation-drawer';
 
 //const Drawer = createDrawerNavigator();
@@ -39,16 +38,6 @@ import { createDrawerNavigator } from 'react-navigation-drawer';
 //     screen: HomeScreen,
 //   },
 // });
-const AppNavigator = createMaterialBottomTabNavigator({
-  Album: { screen: Test },
-  Library: { screen: Test },
-  History: { screen: Test },
-  Cart: { screen: Test },
-}, {
-  initialRouteName: 'Album',
-  activeColor: '#F44336',
-});
-
 const DrawerNavigator = createDrawerNavigator({
   Home: {
     screen: Test,
